@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img">
+  <title>SpaceNeXt — Square open frame</title>
+  <desc>Two detection corners and a dimension line form a square around an isometric teal cube.</desc>
+  <path fill="none" stroke="#154e7b" stroke-width="7" d="M16.5 33V16.5H33M67 16.5H83.5V33"/>
+  <path fill="#065e5a" d="M50 26L67.32051 36V56L50 66L32.67949 56V36Z"/>
+  <path fill="#08736e" d="M32.67949 36L50 46V66L32.67949 56Z"/>
+  <path fill="#2aa79b" d="M50 26L67.32051 36L50 46L32.67949 36Z"/>
+  <path fill="none" stroke="#154e7b" stroke-width="6" d="M16 69V87M84 69V87"/>
+  <path fill="#154e7b" d="M16 78L30 71V75H70V71L84 78L70 85V81H30V85Z"/>
+</svg>

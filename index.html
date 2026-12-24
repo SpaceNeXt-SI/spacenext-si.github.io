@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency</title>
+  <meta name="description" content="SpaceNeXt identifies objects across video frames and measures them in 3D. With 17K training examples, SpaceNeXt-4B scores 76.5 on full ReVSI and 86.5 on VSTI-Bench.">
+  <meta name="theme-color" content="#f4f9fb">
+  <link rel="canonical" href="https://spacenext-si.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spacenext-si.github.io/">
+  <meta property="og:title" content="SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency">
+  <meta property="og:description" content="One room, three questions. Trace size, distance and direction from video observations to 3D measurements.">
+  <meta property="og:image" content="https://spacenext-si.github.io/assets/spacenext-film.jpg">
+  <meta property="og:image:alt" content="SpaceNeXt identifies a picture, sink and fan across video frames and measures the angle to the fan in 3D.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg?v=cube" sizes="any" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-standard-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=citation-inter">
+  <script defer src="script.js?v=spacenext-repo"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "name": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+      "url": "https://spacenext-si.github.io/",
+      "identifier": "arXiv:2612.30876",
+      "sameAs": "https://arxiv.org/abs/2612.30876",
+      "datePublished": "2026-12-18",
+      "image": "https://spacenext-si.github.io/assets/spacenext-film.jpg",
+      "author": [
+        {"@type": "Person", "name": "Yunheng Li"},
+        {"@type": "Person", "name": "Hao Li"},
+        {"@type": "Person", "name": "Yi Zhang"},
+        {"@type": "Person", "name": "Yanqing Sheng"},
+        {"@type": "Person", "name": "Qibin Hou"},
+        {"@type": "Person", "name": "Ming-Ming Cheng"}
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" class="icon-library" aria-hidden="true">
+    <defs>
+      <path id="outward" d="M5 19 19 5M6 5h13v13"/>
+      <g id="span">
+        <path d="M2.5 7v10M21.5 7v10"/>
+        <path stroke="none" fill="currentColor" d="M2.5 12 7.5 9v2h9V9l5 3-5 3v-2h-9v2Z"/>
+      </g>
+    </defs>
+  </svg>
+  <header class="shell masthead">
+    <a class="imprint" href="https://arxiv.org/abs/2612.30876" aria-label="arXiv:2612.30876">
+      arXiv <span>/</span> 2612.30876
+    </a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#scene">Scene</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Cite</a>
+      <a href="#video" class="film-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l15-9Z"/></svg>Film <span>02:12</span></a>
+    </nav>
+    <a class="read-paper" data-resource="paper" href="https://arxiv.org/pdf/2612.30876">Paper <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#outward"/></svg></a>
+  </header>
+
+  <main id="main" class="shell">
+    <header class="title-page">
+      <div class="title-line">
+        <h1 class="wordmark"><img src="logo-horizontal.svg?v=cube" width="700" height="180" alt=""><span class="sr-only">SpaceNeXt</span></h1>
+        <p class="paper-title">Spatial Understanding Is All About <span>Language-Geometry Consistency</span></p>
+      </div>
+      <div class="authors">
+        <span><a href="mailto:yunhengli@mail.nankai.edu.cn" title="Email Yunheng Li">Yunheng Li</a><sup>1</sup></span>
+        <span>Hao Li<sup>3</sup></span>
+        <span>Yi Zhang<sup>4</sup></span>
+        <span>Yanqing Sheng<sup>1</sup></span>
+        <span>Qibin Hou<sup>1,2,†</sup></span>
+        <span>Ming-Ming Cheng<sup>1,2</sup></span>
+      </div>
+      <details id="credits" open>
+        <summary>Affiliations &amp; contact</summary>
+        <div class="affiliations">
+          <span><sup>1</sup>VCIP, CS, Nankai University</span>
+          <span><sup>2</sup>NKIARI, Shenzhen Futian</span>
+          <span><sup>3</sup>Nanyang Technological University</span>
+          <span><sup>4</sup>Tsinghua University</span>
+          <a href="mailto:houqb@nankai.edu.cn" title="Email Qibin Hou"><sup>†</sup>Corresponding author</a>
+        </div>
+      </details>
+      <div class="resources" id="resources" role="group" aria-label="Project resources">
+        <a data-resource="paper" role="link" aria-disabled="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg>Paper
+        </a>
+        <a data-resource="code" href="https://github.com/HVision-NKU/SpaceNeXt" aria-label="Code: HVision-NKU/SpaceNeXt" title="HVision-NKU/SpaceNeXt">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code
+        </a>
+        <a data-resource="data" role="link" aria-disabled="true" aria-label="Data: SpaceNeXt-17K" title="SpaceNeXt-17K training data">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Data
+        </a>
+        <a data-resource="models" role="link" aria-disabled="true" aria-label="Model: SpaceNeXt-4B" title="SpaceNeXt-4B checkpoint">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>Model
+        </a>
+        <a data-resource="demo" role="link" aria-disabled="true" aria-label="Live demo">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 6-7 3-3 7ZM13 13l8 8"/></svg>Demo
+        </a>
+      </div>
+      <div class="overview">
+        <p><em>Find</em> the same objects across views.<br><i>Measure</i> them in a shared 3D space.</p>
+        <div class="highlights">
+          <a href="#results">
+            <span class="setup">4B · 17K training examples</span>
+            <span class="metric"><b>76.5</b> Full ReVSI</span>
+            <span class="metric"><b>86.5</b> VSTI-Bench</span>
+          </a>
+          <a href="#training-free">
+            <span class="setup">27B · Frozen</span>
+            <span class="metric"><b>85.9</b> ReVSI-1K</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section id="scene" class="experiment ruled" aria-label="One room, three spatial questions">
+      <div class="instruments">
+        <div class="tasks" role="group" aria-label="Choose a spatial question" hidden>
+          <button type="button" data-task="direction" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M3 21 20 4M12 4h8v8M3 11a10 10 0 0 1 7.07 2.93"/></svg>Direction
+          </button>
+          <button type="button" data-task="size" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#span"/></svg>Size
+          </button>
+          <button type="button" id="distance" data-task="distance" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="7" r="3"/><path d="m7.5 15.2 9-6.4"/></svg>Distance
+          </button>
+        </div>
+        <div class="scene-id">ReVSI <span>/</span> Scene 41069021 <span>/</span> 64 RGB frames</div>
+      </div>
+
+      <div class="drawing">
+        <div class="readout" aria-live="polite" aria-atomic="true">
+          <article data-case="direction">
+            <h2>I’m by the <em data-instance="picture">picture</em>, facing away from the <em data-instance="sink">sink</em>. Where is the <em data-instance="fan">fan</em>?</h2>
+            <strong>79° left</strong>
+            <small>Reference: left</small>
+          </article>
+          <article data-case="size" hidden>
+            <h2>What is the longest dimension of the <em data-instance="couch">couch</em>?</h2>
+            <strong>169 cm</strong>
+            <small>View 04 alone: 72 cm<br>Reference: 165 cm</small>
+          </article>
+          <article data-case="distance" hidden>
+            <h2>How far is the <em id="first" data-instance="tv">TV</em> from the <em id="second" data-instance="picture">wall picture</em>?</h2>
+            <strong id="measurement">3.14 m</strong>
+            <small>Reference: 3.20 m</small>
+            <div class="swap-actions">
+              <button type="button" id="swap" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h19l-5-5M22 17H3l5 5"/></svg> Swap order</button>
+              <a href="#consistency">Compare 11 models ↓</a>
+            </div>
+          </article>
+        </div>
+        <div class="views" role="group" aria-label="Selected video frames">
+          <a data-instance="picture" href="assets/scene/boxes-03.webp"><img src="assets/scene/boxes-03.webp" width="400" height="300" alt="Wall picture in view 3"><span><b>03</b> Picture</span></a>
+          <a data-instance="sink" href="assets/scene/boxes-40.webp"><img src="assets/scene/boxes-40.webp" width="400" height="300" alt="Sink in view 40"><span><b>40</b> Sink</span></a>
+          <a data-instance="fan" href="assets/scene/boxes-15.webp"><img src="assets/scene/boxes-15.webp" width="400" height="300" alt="Fan in view 15"><span><b>15</b> Fan</span></a>
+        </div>
+        <a class="projection" href="assets/scene/direction-ax.webp" title="Open the full resolution drawing">
+          <img id="cloud" src="assets/scene/direction-ax.webp" width="1584" height="1016" fetchpriority="high"
+               alt="The fan is 79 degrees to the left of a viewer standing by the picture facing away from the sink.">
+        </a>
+      </div>
+      <div class="controls">
+        <div class="layers" role="group" aria-label="Frame overlay" hidden>
+          <button type="button" data-layer="boxes" aria-pressed="true">Boxes</button>
+          <button type="button" data-layer="masks" aria-pressed="false">Masks</button>
+          <button type="button" data-layer="depth" aria-pressed="false">Depth</button>
+        </div>
+        <div class="legend">
+          <span><span class="instance-key" aria-hidden="true"><b data-instance="picture"></b><b data-instance="sink"></b><b data-instance="fan"></b></span>Same color, same object</span>
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#span"/></svg>3D measurement</span>
+        </div>
+        <div class="angles" role="group" aria-label="Scene projection" hidden>
+          <button type="button" data-angle="ax" aria-pressed="true">Oblique</button>
+          <button type="button" data-angle="high" aria-pressed="false">Overhead</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="method">
+      <div class="method-intro">
+        <div>
+          <h2 id="idea">From video to 3D</h2>
+          <ol class="process">
+            <li><h3>Identify</h3><p>A vision-language model boxes each object in up to three views.</p></li>
+            <li><h3>Lift to 3D</h3><p>SAM 3.1 segments objects. Depth Anything 3 provides depth and camera poses.</p></li>
+            <li><h3>Measure</h3><p>SpaceNeXt uses 3D geometry to compute answers for a range of spatial tasks.</p></li>
+          </ol>
+        </div>
+        <details open>
+          <summary>One pipeline for 4B and 27B <span>Figure 1</span></summary>
+          <a href="assets/paper-framework.png"><img loading="lazy" src="assets/paper-framework.png" width="2040" height="500" alt="The fine-tuned 4B and frozen 27B models both identify objects by frame and box. The same 3D pipeline measures couch size and fan direction."></a>
+        </details>
+      </div>
+      <div class="method-media">
+        <figure id="video">
+          <video controls playsinline preload="none" width="1600" height="900" poster="assets/spacenext-film.jpg">
+            <source src="assets/spacenext-film.mp4?v=e1ecadd6" type="video/mp4">
+            <a href="assets/spacenext-film.mp4?v=e1ecadd6">Download the film</a>
+          </video>
+          <figcaption>02:12 · Silent, English captions <a href="assets/spacenext-film.mp4?v=e1ecadd6" download>Download MP4 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 21h18"/></svg></a></figcaption>
+        </figure>
+        <details id="prediction" open>
+          <summary>Predicting vs. measuring <span>Figure 3(a–b)</span></summary>
+          <a href="assets/paper-measurement.webp" title="Enlarge Figure 3(a–b)">
+            <img loading="lazy" src="assets/paper-measurement.webp" width="1746" height="1164" alt="Other models predict an answer. SpaceNeXt lifts the TV and picture into 3D and measures a distance of 3.14 m.">
+          </a>
+          <p class="source"><a href="#consistency">Object-order test · 11 models ↓</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter ruled" id="results">
+      <div class="section-heading">
+        <h2>Benchmark results</h2>
+        <a href="https://huggingface.co/datasets/3dlg-hcvc/ReVSI">ReVSI dataset <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#outward"/></svg></a>
+      </div>
+      <div class="benchmarks">
+        <section aria-labelledby="transfer">
+          <h3 id="transfer">One 4B checkpoint, five benchmarks</h3>
+          <p>16,960 examples · No tool-use trajectories</p>
+          <table class="comparison">
+            <caption class="sr-only">SpaceNeXt-4B scores and gains in points over the listed baselines</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">4B</th><th scope="col">Δ pts</th><th scope="col">Baseline</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Full ReVSI</th><td>76.5</td><td>+18.2</td><td>DK-VLM-8B <span>58.3</span></td></tr>
+              <tr><th scope="row">VSTI-Bench</th><td>86.5</td><td>+13.1</td><td>GeoThinker-F-8B <span>73.4</span></td></tr>
+              <tr><th scope="row">OST-Bench</th><td>65.4</td><td>+8.0</td><td>InternVL2.5-8B (FT) <span>57.4</span></td></tr>
+              <tr><th scope="row">OVO-S-Bench L1</th><td>58.9</td><td>+11.4</td><td>Qwen3.5-9B <span>47.5</span></td></tr>
+              <tr><th scope="row">OVO-S-Bench L2</th><td>50.9</td><td>+0.6</td><td>RynnBrain-8B <span>50.3</span></td></tr>
+              <tr><th scope="row">OSI-Bench</th><td>42.0</td><td>+1.7</td><td>VLM-3R-7B <span>40.3</span></td></tr>
+            </tbody>
+          </table>
+          <p class="source">Tables 1–3 · Corrected VSTI-Bench labels</p>
+        </section>
+        <section id="training-free" aria-labelledby="frozen">
+          <h3 id="frozen">Training-free on ReVSI-1K</h3>
+          <p>Frozen Qwen3.8-27B · 1,000 questions</p>
+          <ul class="bars ranking" aria-label="Average scores on ReVSI-1K">
+            <li>SpaceNeXt-27B<meter min="0" max="100" value="85.9" aria-label="SpaceNeXt-27B"></meter>85.9</li>
+            <li>GPT-6-Astra<meter min="0" max="100" value="84.2" aria-label="GPT-6-Astra"></meter>84.2</li>
+            <li>S-Agent 2.0<meter min="0" max="100" value="82.3" aria-label="S-Agent 2.0"></meter>82.3</li>
+            <li>Gemini-3.8-Flash<meter min="0" max="100" value="77.0" aria-label="Gemini-3.8-Flash"></meter>77.0</li>
+            <li>SpatialClaw<meter min="0" max="100" value="74.5" aria-label="SpatialClaw"></meter>74.5</li>
+          </ul>
+          <p class="source"><a href="assets/paper-revsi-1k.png">Figure 4 · All seven tasks <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#outward"/></svg></a></p>
+        </section>
+      </div>
+
+      <section id="consistency" aria-labelledby="consistency-title">
+        <div class="section-heading">
+          <h3 id="consistency-title">Does object order change the predicted distance?</h3>
+          <a data-resource="paper" data-page="16" role="link" aria-disabled="true">Table 9 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#outward"/></svg></a>
+        </div>
+        <div class="order-grid">
+          <div class="order-example">
+            <h4>Same 64 frames, same two objects</h4>
+            <p>Inconsistent answers from Figure 3(c)</p>
+            <dl>
+              <div>
+                <dt>How far is the <em data-instance="door">room door</em> from the <em data-instance="cup">cup</em>?</dt>
+                <dd>4.1 m</dd>
+              </div>
+              <div>
+                <dt>How far is the <em data-instance="cup">cup</em> from the <em data-instance="door">room door</em>?</dt>
+                <dd>3.1 m</dd>
+              </div>
+            </dl>
+            <p class="source"><a id="try-swap" href="#distance" hidden>Try swapping the TV and picture ↑</a></p>
+          </div>
+          <div class="order-rates">
+            <h4>Pairs with different answers ↓</h4>
+            <p>100 ReVSI distance questions · Both orders · 0% tolerance</p>
+            <ul class="bars" aria-label="API models">
+              <li>DeepSeek-Flash<meter min="0" max="100" value="90" aria-hidden="true"></meter><b>90%</b></li>
+              <li>Doubao-Seed-2.1-Pro<meter min="0" max="100" value="89" aria-hidden="true"></meter><b>89%</b></li>
+              <li>GPT-6.1<meter min="0" max="100" value="81" aria-hidden="true"></meter><b>81%</b></li>
+              <li>Qwen3.8-Flash<meter min="0" max="100" value="80" aria-hidden="true"></meter><b>80%</b></li>
+              <li>Gemini-3.8-Flash<meter min="0" max="100" value="80" aria-hidden="true"></meter><b>80%</b></li>
+            </ul>
+            <ul class="bars" aria-label="Spatial models and agents">
+              <li><span>S-Agent 2.0 <small>(N = 97)</small></span><meter min="0" max="100" value="82.5" aria-hidden="true"></meter><b>82.5%</b></li>
+              <li>Cambrian-S-7B<meter min="0" max="100" value="71" aria-hidden="true"></meter><b>71%</b></li>
+              <li>Video-ORA-9B<meter min="0" max="100" value="63" aria-hidden="true"></meter><b>63%</b></li>
+              <li>SpatialStack-4B<meter min="0" max="100" value="62" aria-hidden="true"></meter><b>62%</b></li>
+              <li>DK-VLM-8B<meter min="0" max="100" value="51" aria-hidden="true"></meter><b>51%</b></li>
+              <li class="ours"><span>SpaceNeXt <small>(0/100)</small></span><meter min="0" max="100" value="0" aria-hidden="true"></meter><b>0%</b></li>
+            </ul>
+            <p class="source">SpaceNeXt distance accuracy: <b>66%</b> within 10% of ground truth</p>
+          </div>
+        </div>
+        <p class="symmetry">Distance is symmetric: <strong>d(A, B) = d(B, A)</strong></p>
+      </section>
+
+      <details open>
+        <summary>Full ReVSI breakdown <span>6,616 questions</span></summary>
+        <div class="scores">
+          <table>
+            <caption>Fine-tuned identifiers <span>Table 6</span></caption>
+            <thead><tr><th scope="col">Qwen3.5</th><th scope="col">Numerical</th><th scope="col"><abbr title="Multiple choice">MC</abbr></th><th scope="col">Avg.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0.8B</th><td>69.1</td><td>72.2</td><td>70.4</td></tr>
+              <tr><th scope="row">2B</th><td>72.7</td><td>75.7</td><td>74.0</td></tr>
+              <tr><th scope="row">4B</th><td>75.3</td><td>78.0</td><td>76.5</td></tr>
+            </tbody>
+          </table>
+          <div>
+            <h3>4B by task <span>Equal weights · Table 1</span></h3>
+            <ul class="bars">
+              <li>Object count<meter min="0" max="100" value="61.0" aria-label="Object count"></meter>61.0</li>
+              <li>Absolute distance<meter min="0" max="100" value="83.1" aria-label="Absolute distance"></meter>83.1</li>
+              <li>Object size<meter min="0" max="100" value="72.8" aria-label="Object size"></meter>72.8</li>
+              <li>Room size<meter min="0" max="100" value="84.4" aria-label="Room size"></meter>84.4</li>
+              <li>Relative distance<meter min="0" max="100" value="83.0" aria-label="Relative distance"></meter>83.0</li>
+              <li>Relative direction<meter min="0" max="100" value="88.4" aria-label="Relative direction"></meter>88.4</li>
+              <li>Route planning<meter min="0" max="100" value="62.7" aria-label="Route planning"></meter>62.7</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="ruled citation" id="citation">
+      <details class="bib" open>
+        <summary><h2>arXiv citation</h2></summary>
+        <pre><code id="bibtex"><b>@article</b>{li2026spacenext,
+  <span class="field"><b>title</b>={{SpaceNeXt}: Spatial Understanding Is All About
+         Language-Geometry Consistency},</span>
+  <span class="field"><b>author</b>={<span>Li, Yunheng</span> and <span>Li, Hao</span> and <span>Zhang, Yi</span> and
+          <span>Sheng, Yanqing</span> and <span>Hou, Qibin</span> and <span>Cheng, Ming-Ming</span>},</span>
+  <span class="field"><b>journal</b>={arXiv preprint arXiv:2612.30876},</span>
+  <span class="field"><b>year</b>={2026}</span>
+}</code></pre>
+      </details>
+      <button type="button" id="copy" aria-live="polite" hidden>Copy BibTeX</button>
+    </section>
+  </main>
+  <footer class="shell ruled">
+    <a class="imprint wordmark" href="#top"><img src="logo-horizontal.svg?v=cube" width="700" height="180" alt="SpaceNeXt"></a>
+    <a data-resource="paper" role="link" aria-disabled="true">Preprint <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#outward"/></svg></a>
+    <a data-resource="code" hidden aria-label="GitHub: HVision-NKU/SpaceNeXt" title="HVision-NKU/SpaceNeXt">GitHub</a>
+    <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a>
+  </footer>
+</body>
+</html>

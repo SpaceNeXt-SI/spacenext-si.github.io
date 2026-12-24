@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spacenext-si.github.io/sitemap.xml
